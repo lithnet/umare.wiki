@@ -1,0 +1,353 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Lithnet.Fim.UniversalMARE xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://lithnet.local/Lithnet.IdM.UniversalMARE/v1">
+  <description>
+    Version 1.23 24/09/2015 RN
+    - Added GappsSetArchiveOnly transform
+    Version 1.22 07/09/2015 PK
+    - FIM-1409 Added transform "FlowUnlessCaseChange"
+    Version 1.21 07/09/2015 RN
+    - Updated internal values to reflect changes in UMARE binaries
+    Version 1.20 07/08/2015 RN
+    - Added transforms for extracting details from course and unit attempt XML blobs
+    Version 1.19 01/08/2015 PK
+    - Added Truncate127Char for AD title attribute
+    Version 1.18 25/07/2015 PK
+    - Added RemovefimAccountObjectClass transform
+    Version 1.17 26/06/2015 RN
+    - Added GetFirstDNComponent transform
+    Version 1.16 02/06/2015 RN
+    - Updated ToSafeMail transform to deal with JMSS personal email addresses
+    Version 1.15 27/05/2015 RN
+    - Someone reverted changes from 1.7, so re-added them
+    - Renamed CallistaBooleanToString to BooleanToYN
+    - Renamed CallistaStringToBoolean YNToBoolean
+    Version 1.13 21/04/2015 PK
+    - Changed GappsPersonPhonesXMLBlob transform
+    Version 1.12 02/04/2015 RN
+    - Add EscapeXmlString transform
+    Version 1.11 01/04/2015 RN
+    - Add RemoveMidsNullValues transform
+    Version 1.10 01/04/2015 RN
+    - Add RemoveDoubleBrackets transform
+    Version 1.9 28/03/2015 RN
+    - Added ValueMergeString transform
+    Version 1.8 24/03/2015 RN
+    - Added SplitStringSemiColon transform
+    Version 1.7 23/03/2015 RN
+    - Renamed CallistaBooleanToString to BooleanToYN
+    - Renamed CallistaStringToBoolean YNToBoolean
+    Version 1.6 21/03/2015 RN
+    - Added new transforms for extracting mids attributes from monashTelDirEntry
+    Version 1.5 10/03/2015 RN
+    - Updated SafeMail transform to ensure it doesn't modify email addresses that are already in the fimtest+@monash.edu format
+    Version 1.4 10/03/2015 SR
+    - Fixed FIMDateToMDSFormat to use input UTC
+    Version 1.3 09/03/2015 SR
+    - Added FIMDateToMDSFormat and removed JmssBooleanToString
+    Version 1.2 05/03/2015 SR
+    - Fixed mv grouping for google XML transforms
+    Version 1.1 05/03/2015 RN
+    - Renamed MdsObjState to GetObjectStateRestrictions
+    - Added explicit conversion types for lookup transforms
+    Version 1.0 24/02/2015 RN
+    - Removed bitmask-to-boolean transforms
+  </description>
+  <flow-rule-aliases />
+  <transforms xmlns:d2p1="http://lithnet.local/Lithnet.IdM.Transforms/v1/">
+    <d2p1:transform i:type="d2p1:string-case">
+      <d2p1:id>ToLowerCase</d2p1:id>
+      <d2p1:string-case>lower</d2p1:string-case>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:string-case">
+      <d2p1:id>ToTitleCase</d2p1:id>
+      <d2p1:string-case>title</d2p1:string-case>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:string-case">
+      <d2p1:id>ToUpperCase</d2p1:id>
+      <d2p1:string-case>upper</d2p1:string-case>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:date-converter">
+      <d2p1:id>SapDateToFSD</d2p1:id>
+      <d2p1:calculation-operator>none</d2p1:calculation-operator>
+      <d2p1:calculation-time-span-type>days</d2p1:calculation-time-span-type>
+      <d2p1:calculation-value>0</d2p1:calculation-value>
+      <d2p1:input-format>yyyy-MM-ddTHH:mm:ss.fff</d2p1:input-format>
+      <d2p1:input-time-zone>AUS Eastern Standard Time</d2p1:input-time-zone>
+      <d2p1:input-type>string</d2p1:input-type>
+      <d2p1:output-format i:nil="true" />
+      <d2p1:output-time-zone>UTC</d2p1:output-time-zone>
+      <d2p1:output-type>fim-service-date-truncated</d2p1:output-type>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:date-converter">
+      <d2p1:id>OracleDateToFSD</d2p1:id>
+      <d2p1:calculation-operator>none</d2p1:calculation-operator>
+      <d2p1:calculation-time-span-type>days</d2p1:calculation-time-span-type>
+      <d2p1:calculation-value>0</d2p1:calculation-value>
+      <d2p1:input-format>dd/MM/yyyy hh:mm:ss tt</d2p1:input-format>
+      <d2p1:input-time-zone>AUS Eastern Standard Time</d2p1:input-time-zone>
+      <d2p1:input-type>string</d2p1:input-type>
+      <d2p1:output-format i:nil="true" />
+      <d2p1:output-time-zone>UTC</d2p1:output-time-zone>
+      <d2p1:output-type>fim-service-date-truncated</d2p1:output-type>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:sid-to-domain">
+      <d2p1:id>SIDToDomainName</d2p1:id>
+      <d2p1:format>domain-name</d2p1:format>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:ad-group-scope-to-string">
+      <d2p1:id>ADGroupScopeToString</d2p1:id>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:ad-group-type-to-string">
+      <d2p1:id>ADGroupTypeToString</d2p1:id>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:group-strings-to-ad-group-type">
+      <d2p1:id>PortalStringToADGroupType</d2p1:id>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:bitmask-to-boolean">
+      <d2p1:id>UACToAccountDisabled</d2p1:id>
+      <d2p1:flag>2</d2p1:flag>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:type-converter">
+      <d2p1:id>ToString</d2p1:id>
+      <d2p1:convert-to-type>String</d2p1:convert-to-type>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:mv-boolean-to-bitmask">
+      <d2p1:id>ToUAC</d2p1:id>
+      <d2p1:default-value>512</d2p1:default-value>
+      <d2p1:flag-values>
+        <d2p1:flag-value>
+          <d2p1:name>accountDisabled</d2p1:name>
+          <d2p1:value>2</d2p1:value>
+        </d2p1:flag-value>
+        <d2p1:flag-value>
+          <d2p1:name>passwordDoesntExpire</d2p1:name>
+          <d2p1:value>65536</d2p1:value>
+        </d2p1:flag-value>
+      </d2p1:flag-values>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:type-converter">
+      <d2p1:id>ToBoolean</d2p1:id>
+      <d2p1:convert-to-type>Boolean</d2p1:convert-to-type>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:simple-lookup">
+      <d2p1:id>BooleanToYN</d2p1:id>
+      <d2p1:default-value>N</d2p1:default-value>
+      <d2p1:lookup-items>
+        <d2p1:lookup-item>
+          <d2p1:current-value>True</d2p1:current-value>
+          <d2p1:new-value>Y</d2p1:new-value>
+        </d2p1:lookup-item>
+        <d2p1:lookup-item>
+          <d2p1:current-value>False</d2p1:current-value>
+          <d2p1:new-value>N</d2p1:new-value>
+        </d2p1:lookup-item>
+      </d2p1:lookup-items>
+      <d2p1:on-missing-match>return-specified</d2p1:on-missing-match>
+      <d2p1:return-type>String</d2p1:return-type>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:format-string">
+      <d2p1:id>GappsPersonPhonesXMLBlob</d2p1:id>
+      <d2p1:format>&lt;Phone type="work" value="{0}" /&gt;</d2p1:format>
+      <d2p1:multivalue-behaviour>individual</d2p1:multivalue-behaviour>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:format-string">
+      <d2p1:id>GappsContactOrgsXMLBlob</d2p1:id>
+      <d2p1:format>&lt;Organization label="Organisational Unit" home="false" name="{0}" other="false" /&gt;</d2p1:format>
+      <d2p1:multivalue-behaviour>individual</d2p1:multivalue-behaviour>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:format-string">
+      <d2p1:id>GappsContactAlternateXMLBlob</d2p1:id>
+      <d2p1:format>&lt;Email address="{0}" home="false" label="work" other="false" work="false" /&gt;</d2p1:format>
+      <d2p1:multivalue-behaviour>individual</d2p1:multivalue-behaviour>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:simple-lookup">
+      <d2p1:id>YNToBoolean</d2p1:id>
+      <d2p1:default-value>N</d2p1:default-value>
+      <d2p1:lookup-items>
+        <d2p1:lookup-item>
+          <d2p1:current-value>Y</d2p1:current-value>
+          <d2p1:new-value>True</d2p1:new-value>
+        </d2p1:lookup-item>
+        <d2p1:lookup-item>
+          <d2p1:current-value>N</d2p1:current-value>
+          <d2p1:new-value>False</d2p1:new-value>
+        </d2p1:lookup-item>
+      </d2p1:lookup-items>
+      <d2p1:on-missing-match>return-specified</d2p1:on-missing-match>
+      <d2p1:return-type>Boolean</d2p1:return-type>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:mv-to-sv">
+      <d2p1:id>MultivaluedStringToSingleValued</d2p1:id>
+      <d2p1:compare-as>String</d2p1:compare-as>
+      <d2p1:operator>First</d2p1:operator>
+      <d2p1:return-type>String</d2p1:return-type>
+      <d2p1:value i:nil="true" />
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:simple-lookup">
+      <d2p1:id>GappsSuspensionReasonToBoolean</d2p1:id>
+      <d2p1:default-value>False</d2p1:default-value>
+      <d2p1:lookup-items>
+        <d2p1:lookup-item>
+          <d2p1:current-value>ABUSE</d2p1:current-value>
+          <d2p1:new-value>True</d2p1:new-value>
+        </d2p1:lookup-item>
+        <d2p1:lookup-item>
+          <d2p1:current-value>UNDER13</d2p1:current-value>
+          <d2p1:new-value>True</d2p1:new-value>
+        </d2p1:lookup-item>
+        <d2p1:lookup-item>
+          <d2p1:current-value>WEB_LOGIN_REQUIRED</d2p1:current-value>
+          <d2p1:new-value>True</d2p1:new-value>
+        </d2p1:lookup-item>
+        <d2p1:lookup-item>
+          <d2p1:current-value>True</d2p1:current-value>
+          <d2p1:new-value>True</d2p1:new-value>
+        </d2p1:lookup-item>
+      </d2p1:lookup-items>
+      <d2p1:on-missing-match>return-specified</d2p1:on-missing-match>
+      <d2p1:return-type>Boolean</d2p1:return-type>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:boolean-operation">
+      <d2p1:id>LogicalOR</d2p1:id>
+      <d2p1:operator>or</d2p1:operator>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:date-converter">
+      <d2p1:id>FIMDateToMDSFormat</d2p1:id>
+      <d2p1:calculation-operator>none</d2p1:calculation-operator>
+      <d2p1:calculation-time-span-type>days</d2p1:calculation-time-span-type>
+      <d2p1:calculation-value>0</d2p1:calculation-value>
+      <d2p1:input-format i:nil="true" />
+      <d2p1:input-time-zone>UTC</d2p1:input-time-zone>
+      <d2p1:input-type>fim-service-date</d2p1:input-type>
+      <d2p1:output-format>yyyy-MM-dd</d2p1:output-format>
+      <d2p1:output-time-zone>AUS Eastern Standard Time</d2p1:output-time-zone>
+      <d2p1:output-type>string</d2p1:output-type>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:string-split">
+      <d2p1:id>SplitStringSemiColon</d2p1:id>
+      <d2p1:split-regex>;</d2p1:split-regex>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:value-merge">
+      <d2p1:id>ValueMergeString</d2p1:id>
+      <d2p1:return-type>String</d2p1:return-type>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:regex-replace">
+      <d2p1:id>RemoveDoubleBrackets</d2p1:id>
+      <d2p1:find-pattern>\s\({1,}.+?\){1,}</d2p1:find-pattern>
+      <d2p1:replace-pattern i:nil="true" />
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:string-escape">
+      <d2p1:id>EscapeXmlString</d2p1:id>
+      <d2p1:escape-type>xml-attribute</d2p1:escape-type>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:get-dn-component">
+      <d2p1:id>GetFirstDNComponent</d2p1:id>
+      <d2p1:component-index>1</d2p1:component-index>
+      <d2p1:direction>left</d2p1:direction>
+      <d2p1:format>value</d2p1:format>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:substring">
+      <d2p1:id>Truncate127Char</d2p1:id>
+      <d2p1:direction>left</d2p1:direction>
+      <d2p1:length>127</d2p1:length>
+      <d2p1:pad-character i:nil="true" />
+      <d2p1:padding-type>none</d2p1:padding-type>
+      <d2p1:start-index>0</d2p1:start-index>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:xpath-query">
+      <d2p1:id>XmlGetCode</d2p1:id>
+      <d2p1:default-value i:nil="true" />
+      <d2p1:on-missing-match>return-null</d2p1:on-missing-match>
+      <d2p1:return-type>String</d2p1:return-type>
+      <d2p1:xpath-query>/*/code/text()</d2p1:xpath-query>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:xpath-query">
+      <d2p1:id>XmlGetStudyMode</d2p1:id>
+      <d2p1:default-value i:nil="true" />
+      <d2p1:on-missing-match>return-null</d2p1:on-missing-match>
+      <d2p1:return-type>String</d2p1:return-type>
+      <d2p1:xpath-query>/*/studyMode/text()</d2p1:xpath-query>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:xpath-query">
+      <d2p1:id>XmlGetStartDate</d2p1:id>
+      <d2p1:default-value i:nil="true" />
+      <d2p1:on-missing-match>return-null</d2p1:on-missing-match>
+      <d2p1:return-type>String</d2p1:return-type>
+      <d2p1:xpath-query>/*/startDate/text()</d2p1:xpath-query>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:xpath-query">
+      <d2p1:id>XmlGetStatus</d2p1:id>
+      <d2p1:default-value i:nil="true" />
+      <d2p1:on-missing-match>return-null</d2p1:on-missing-match>
+      <d2p1:return-type>String</d2p1:return-type>
+      <d2p1:xpath-query>/*/status/text()</d2p1:xpath-query>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:xpath-query">
+      <d2p1:id>XmlGetShortName</d2p1:id>
+      <d2p1:default-value i:nil="true" />
+      <d2p1:on-missing-match>return-null</d2p1:on-missing-match>
+      <d2p1:return-type>String</d2p1:return-type>
+      <d2p1:xpath-query>/*/shortName/text()</d2p1:xpath-query>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:xpath-query">
+      <d2p1:id>XmlGetName</d2p1:id>
+      <d2p1:default-value i:nil="true" />
+      <d2p1:on-missing-match>return-null</d2p1:on-missing-match>
+      <d2p1:return-type>String</d2p1:return-type>
+      <d2p1:xpath-query>/*/name/text()</d2p1:xpath-query>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:xpath-query">
+      <d2p1:id>XmlGetType</d2p1:id>
+      <d2p1:default-value i:nil="true" />
+      <d2p1:on-missing-match>return-null</d2p1:on-missing-match>
+      <d2p1:return-type>String</d2p1:return-type>
+      <d2p1:xpath-query>/*/type/text()</d2p1:xpath-query>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:xpath-query">
+      <d2p1:id>XmlGetOrgLocation</d2p1:id>
+      <d2p1:default-value i:nil="true" />
+      <d2p1:on-missing-match>return-null</d2p1:on-missing-match>
+      <d2p1:return-type>String</d2p1:return-type>
+      <d2p1:xpath-query>/*/orgLocation/text()</d2p1:xpath-query>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:xpath-query">
+      <d2p1:id>XmlGetLocation</d2p1:id>
+      <d2p1:default-value i:nil="true" />
+      <d2p1:on-missing-match>return-null</d2p1:on-missing-match>
+      <d2p1:return-type>String</d2p1:return-type>
+      <d2p1:xpath-query>/*/location/text()</d2p1:xpath-query>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:xpath-query">
+      <d2p1:id>XmlGetOUName</d2p1:id>
+      <d2p1:default-value i:nil="true" />
+      <d2p1:on-missing-match>return-null</d2p1:on-missing-match>
+      <d2p1:return-type>String</d2p1:return-type>
+      <d2p1:xpath-query>/*/ouName/text()</d2p1:xpath-query>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:xpath-query">
+      <d2p1:id>XmlGetOUNumber</d2p1:id>
+      <d2p1:default-value i:nil="true" />
+      <d2p1:on-missing-match>return-null</d2p1:on-missing-match>
+      <d2p1:return-type>String</d2p1:return-type>
+      <d2p1:xpath-query>/*/ouNumber/text()</d2p1:xpath-query>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:xpath-query">
+      <d2p1:id>XmlGetDetails</d2p1:id>
+      <d2p1:default-value i:nil="true" />
+      <d2p1:on-missing-match>return-null</d2p1:on-missing-match>
+      <d2p1:return-type>String</d2p1:return-type>
+      <d2p1:xpath-query>/*/details/text()</d2p1:xpath-query>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:xpath-query">
+      <d2p1:id>XmlGetServices</d2p1:id>
+      <d2p1:default-value i:nil="true" />
+      <d2p1:on-missing-match>return-null</d2p1:on-missing-match>
+      <d2p1:return-type>String</d2p1:return-type>
+      <d2p1:xpath-query>/*/services/text()</d2p1:xpath-query>
+    </d2p1:transform>
+    <d2p1:transform i:type="d2p1:conditional-string-flow">
+      <d2p1:id>FlowUnlessCaseChange</d2p1:id>
+      <d2p1:comparison-type>CurrentCultureIgnoreCase</d2p1:comparison-type>
+    </d2p1:transform>
+  </transforms>
+</Lithnet.Fim.UniversalMARE>
