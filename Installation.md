@@ -3,7 +3,7 @@
 ### Prerequisites
 
 - A FIM Synchronization Server running FIM version 4.1.3441.0 or above
-- Microsoft .NET framework 4.0 or above
+- Microsoft .NET framework 4.6.1 or above
 - Windows Installer 4.5
 
 ## Installation details
